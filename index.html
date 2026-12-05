@@ -245,7 +245,7 @@ function renderCalc(){
   $("f").value=f===null?"":f;setRange($("fr"),f===null?0:f);
   $("vw").textContent="Ağırlık %"+S.set.wv;$("fw").textContent="Ağırlık %"+(100-S.set.wv)+" · baraj "+S.set.fmin;
   const st=status(v,f),a=avgOf(v,f===null?0:f);
-  $("avg").textContent=f===null?fmt(v*w.v):rnd(a);
+  $("avg").textContent=f===null?"—":rnd(a);
   $("chip").className="chip "+st.k;$("chip").textContent=(st.k==="ok"?"✓ ":st.k==="no"?"✕ ":"")+st.t;
   $("why").textContent=st.d;$("raw").textContent=f===null?"Ham puan: final girilince hesaplanır":"Ham puan "+fmt(a)+(rnd(a)!==a?" → "+rnd(a)+" (yuvarlandı)":"");const L=letterOf(v,f);$("lt").style.display=L?"":"none";if(L){$("lt").innerHTML=L[0]+"<small>"+fmt(L[2])+"</small>"}
   $("bv").style.width=v*w.v+"%";$("bf").style.width=(f===null?0:f)*w.f+"%";
