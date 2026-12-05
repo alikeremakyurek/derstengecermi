@@ -121,6 +121,7 @@ tr.hl td{background:var(--mgp);font-weight:700}
 .notes li{margin-bottom:6px}
 .as{background:var(--app);border-left:4px solid var(--mg);padding:10px 14px;border-radius:0 12px 12px 0}
 @media(max-width:900px){.stage{display:block;padding:0}.phone{width:100%;height:auto;min-height:100svh;border:0;border-radius:0;box-shadow:none}.sbar{display:none}.top{padding-top:14px}main{overflow:visible;padding-bottom:96px}.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;padding-bottom:max(10px,env(safe-area-inset-bottom))}.toast{position:fixed;bottom:84px}.notes{padding:24px 16px 110px;max-width:none}.notes h2{font-size:34px}}
+.card.live .scale i,.card.live .ring .rf{transition:none}
 @media(prefers-reduced-motion:reduce){.scale i,.ring .rf{transition:none}}
 </style>
 <style>
@@ -278,12 +279,13 @@ function renderSet(){const ALL=[...LET,...FAIL];$("lettT").innerHTML=ALL.map((l,
 const all=()=>{renderCalc();renderNeed();renderList();renderSet();save()};
 const readNum=(el,allowEmpty)=>{if(allowEmpty&&el.value.trim()==="")return null;const n=parseFloat(el.value);return isNaN(n)?0:clamp(n)};
 $("v").addEventListener("input",e=>{S.v=readNum(e.target);all()});
-$("vr").addEventListener("input",e=>{S.v=+e.target.value;all()});
+const live=()=>{const c=document.querySelector(".card");c.classList.add("live");clearTimeout(live.t);live.t=setTimeout(()=>c.classList.remove("live"),250)};
+$("vr").addEventListener("input",e=>{live();S.v=+e.target.value;all()});
 $("f").addEventListener("input",e=>{S.f=readNum(e.target,true);all()});
-$("fr").addEventListener("input",e=>{S.f=+e.target.value;all()});
+$("fr").addEventListener("input",e=>{live();S.f=+e.target.value;all()});
 $("fclr").addEventListener("click",()=>{S.f=null;all()});
 $("nv").addEventListener("input",e=>{S.v=readNum(e.target);all()});
-$("nvr").addEventListener("input",e=>{S.v=+e.target.value;all()});
+$("nvr").addEventListener("input",e=>{live();S.v=+e.target.value;all()});
 [["wv","wv"],["fmin","fmin"],["pass","pass"]].forEach(([id,k])=>$(id).addEventListener("change",e=>{S.set[k]=readNum(e.target);all()}));
 $("reset").addEventListener("click",()=>{S.set={...DEF};all()});
 let undoData=null,tt;
