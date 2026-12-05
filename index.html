@@ -55,7 +55,7 @@ main{flex:1;overflow-y:auto;padding:0 16px 20px}
 .ring .rb{stroke:#ffffff26}
 .ring .rf{stroke:#8fd0ff;stroke-linecap:round;transform:rotate(-90deg);transform-origin:40px 40px;stroke-dasharray:213.63;stroke-dashoffset:213.63;transition:stroke-dashoffset .4s,stroke .4s}
 .ring text{fill:#fff;font:600 15px Barlow,sans-serif;text-anchor:middle}
-.why{font-size:15px;margin:8px 0 0;min-height:3em;line-height:1.5}
+.why{font-size:15px;margin:8px 0 0;min-height:4.5em;line-height:1.5}
 .raw{font-size:13px;opacity:.85;margin:2px 0 26px;min-height:1.5em;font-variant-numeric:tabular-nums}
 .big{min-width:2.1ch}
 .scale{position:relative;height:18px;background:#ffffff33;border-radius:9px;display:flex;overflow:visible}
@@ -159,9 +159,9 @@ main{overflow:visible;padding-bottom:110px}
       <div class="fld">
         <div class="row"><div><label for="f">Final</label><br><small id="fw"></small></div><input class="num" id="f" type="number" inputmode="numeric" min="0" max="100" placeholder="—"></div>
         <input type="range" id="fr" min="0" max="100" aria-label="Final kaydırıcı">
-        <div class="row" style="justify-content:space-between"><small>Final notun yoksa kutuyu boş bırak.</small><button class="btn ghost" id="fclr" style="height:40px">Temizle</button></div>
+        <div class="row" style="justify-content:space-between"><small>Finale henüz girmediysen bu alanı boş bırak, gereken notu hesaplayalım.</small><button class="btn ghost" id="fclr" style="height:40px">Temizle</button></div>
       </div>
-      <form class="save" id="saveF"><input class="txt" id="cname" placeholder="Ders adı, ör. Fizik I" aria-label="Ders adı"><button class="btn">Kaydet</button></form>
+      <form class="save" id="saveF"><input class="txt" id="cname" placeholder="Ders adı (ör. Fizik I)" aria-label="Ders adı"><button class="btn">Kaydet</button></form>
     </section>
 
     <section class="scr" id="s-need">
@@ -176,34 +176,34 @@ main{overflow:visible;padding-bottom:110px}
         <p class="why" id="needWhy" style="margin-bottom:0"></p>
       </div>
       <p class="sum" id="needSum"></p>
-      <h2>Harf notu hedefleri</h2>
-      <table><thead><tr><th>Harf notu</th><th>Ortalama</th><th>Gereken final</th></tr></thead><tbody id="goalT"></tbody></table>
-      <h2>Vize notuna göre gereken final</h2>
+      <h2>Hangi harf için finalden kaç gerekiyor?</h2>
+      <table><thead><tr><th>Harf notu</th><th>Gereken ortalama</th><th>Gereken final</th></tr></thead><tbody id="goalT"></tbody></table>
+      <h2>Vize notuna göre geçmek için gereken final</h2>
       <table><thead><tr><th>Vize</th><th>Gereken final</th><th style="width:45%"></th></tr></thead><tbody id="needT"></tbody></table>
     </section>
 
     <section class="scr" id="s-list">
       <h2>Derslerim</h2>
       <ul class="crs" id="crs"></ul>
-      <p class="note" id="sampleNote">Listedeki dersler örnektir. Bir dersin adına dokunursan hesaplama ekranında açılır.</p>
+      <p class="note" id="sampleNote">Bir derse dokunursan hesaplama ekranında açılır.</p>
     </section>
 
     <section class="scr" id="s-set">
       <h2>Kurallar</h2>
       <div class="fld">
-        <div class="row"><div><label for="wv">Vize ağırlığı (%)</label><br><small id="wfNote"></small></div><input class="num" id="wv" type="number" min="0" max="100"></div>
+        <div class="row"><div><label for="wv">Vizenin ortalamaya etkisi (%)</label><br><small id="wfNote"></small></div><input class="num" id="wv" type="number" min="0" max="100"></div>
       </div>
       <div class="fld">
-        <div class="row"><div><label for="fmin">Final barajı</label><br><small>Finalden bunun altı direkt kalır</small></div><input class="num" id="fmin" type="number" min="0" max="100"></div>
+        <div class="row"><div><label for="fmin">Final barajı</label><br><small>Finalden bu notun altında alırsan, ortalaman ne olursa olsun dersten kalırsın.</small></div><input class="num" id="fmin" type="number" min="0" max="100"></div>
       </div>
       <div class="fld">
-        <div class="row"><div><label for="pass">Geçme ortalaması</label><br><small>Okulunun kuralı: 50</small></div><input class="num" id="pass" type="number" min="0" max="100"></div>
+        <div class="row"><div><label for="pass">Geçme ortalaması</label><br><small>Dersi geçmek için ortalamanın en az bu kadar olması gerekir.</small></div><input class="num" id="pass" type="number" min="0" max="100"></div>
       </div>
       <h2>Harf notları</h2>
       <table><thead><tr><th>Harf</th><th>Ortalama aralığı</th><th>Katsayı</th></tr></thead><tbody id="lettT"></tbody></table>
-      <p class="note">Erciyes Üniversitesi tablosu, çan eğrisi yok sayılarak (sınıfın en yüksek notu 100 kabul edildi). DC, DD, FD ve FF ile kalınır. Final 50 altıysa not FF.</p>
-      <div class="save"><button class="btn ghost" id="reset">Varsayılanlara dön</button></div>
-      <p class="note">Ham puan en yakın tam sayıya yuvarlanır, buçuk yukarı (Erciyes yönetmeliği, Madde 19).</p>
+      <p class="note">Erciyes Üniversitesi'nin harf tablosu, çan eğrisi uygulanmadan (sınıfın en yüksek notu 100 kabul edilerek). DC, DD, FD ve FF ile dersten kalırsın. Final barajının altında kalırsan notun FF olur.</p>
+      <div class="save"><button class="btn ghost" id="reset">Varsayılan kurallara dön</button></div>
+      <p class="note">Ham puan en yakın tam sayıya yuvarlanır, 0,5 ve üstü yukarı gider (Erciyes Üniversitesi yönetmeliği, Madde 19).</p>
     </section>
   </main>
   <div class="toast" id="toast"><span id="tmsg"></span><button id="undo">Geri al</button></div>
@@ -236,11 +236,11 @@ const W=()=>({v:S.set.wv/100,f:(100-S.set.wv)/100});
 const avgOf=(v,f)=>v*W().v+f*W().f;
 function needFor(v){const w=W();if(w.f===0)return rnd(avgOf(v,0))>=S.set.pass?0:Infinity;const n=(S.set.pass-.5-v*w.v)/w.f;return Math.max(S.set.fmin,Math.ceil(n-1e-9),0)}
 function status(v,f){
-  if(f===null||f===undefined){const n=needFor(v);return n>100?{k:"no",t:"Geçmek imkânsız",d:"Bu vizeyle finalden 100 alsan bile ortalama "+fmt(S.set.pass)+"'ye ulaşmıyor."}:{k:"wait",t:"Final bekleniyor",d:"Geçmek için finalden en az "+n+" almalısın."}}
+  if(f===null||f===undefined){const n=needFor(v);return n>100?{k:"no",t:"Geçmek mümkün değil",d:"Bu vize notuyla finalden 100 alsan bile geçme ortalamasına ulaşamıyorsun."}:{k:"wait",t:"Final bekleniyor",d:"Dersi geçmek için finalden en az "+n+" alman gerekiyor."}}
   const a=avgOf(v,f);
-  if(f<S.set.fmin)return{k:"no",t:"Kaldı",d:"Final "+fmt(f)+", baraj "+S.set.fmin+". Finalden "+S.set.fmin+" altı direkt kalır."};
-  if(rnd(a)<S.set.pass)return{k:"no",t:"Kaldı",d:"Ortalama "+rnd(a)+", geçmek için "+fmt(S.set.pass)+" gerekli."};
-  return{k:"ok",t:"Geçti",d:"Final barajını aştın, ortalaman "+fmt(S.set.pass)+" ve üstü."};
+  if(f<S.set.fmin)return{k:"no",t:"Kaldı",d:"Final notun "+fmt(f)+", baraj ise "+S.set.fmin+". Barajın altında kaldığın için ortalamadan bağımsız olarak dersten kaldın."};
+  if(rnd(a)<S.set.pass)return{k:"no",t:"Kaldı",d:"Ortalaman "+rnd(a)+", dersi geçmek için en az "+fmt(S.set.pass)+" olması gerekiyor."};
+  return{k:"ok",t:"Geçti",d:"Tebrikler, dersten geçtin. Hem final barajını hem geçme ortalamasını sağladın."};
 }
 function letterOf(v,f){if(f===null||f===undefined)return null;const a=rnd(avgOf(v,f));if(f<S.set.fmin)return["FF",0,0];if(a<S.set.pass)return FAIL.find(l=>a>=l[1]);return LET.find(l=>a>=l[1])||FAIL[3]}
 function needAvg(v,t){const w=W();if(w.f===0)return rnd(avgOf(v,0))>=t?0:Infinity;return Math.max(S.set.fmin,Math.ceil((t-.5-v*w.v)/w.f-1e-9),0)}
@@ -249,33 +249,33 @@ function renderCalc(){
   const v=S.v,f=S.f,w=W();
   $("v").value=v;setRange($("vr"),v);
   $("f").value=f===null?"":f;setRange($("fr"),f===null?0:f);
-  $("vw").textContent="Ağırlık %"+S.set.wv;$("fw").textContent="Ağırlık %"+(100-S.set.wv)+" · baraj "+S.set.fmin;
+  $("vw").textContent="Ortalamaya etkisi %"+S.set.wv;$("fw").textContent="Ortalamaya etkisi %"+(100-S.set.wv)+" · Baraj "+S.set.fmin;
   const st=status(v,f),a=avgOf(v,f===null?0:f);
   $("avg").textContent=f===null?"—":rnd(a);
   $("chip").className="chip "+st.k;$("chip").textContent=(st.k==="ok"?"✓ ":st.k==="no"?"✕ ":"")+st.t;
-  $("why").textContent=st.d;const RV=f===null?0:rnd(a);$("rf").style.strokeDashoffset=String(213.63*(1-RV/100));$("rf").style.stroke=st.k==="ok"?"#7ee2b8":st.k==="no"?"#ff8a9a":"#8fd0ff";$("rt").textContent=f===null?"—":"/100";$("raw").textContent=f===null?"Ham puan: final girilince hesaplanır":"Ham puan "+fmt(a)+(rnd(a)!==a?" → "+rnd(a)+" (yuvarlandı)":"");const L=letterOf(v,f);$("lt").style.display=L?"":"none";if(L){$("lt").innerHTML=L[0]+"<small>"+fmt(L[2])+"</small>"}
+  $("why").textContent=st.d;const RV=f===null?0:rnd(a);$("rf").style.strokeDashoffset=String(213.63*(1-RV/100));$("rf").style.stroke=st.k==="ok"?"#7ee2b8":st.k==="no"?"#ff8a9a":"#8fd0ff";$("rt").textContent=f===null?"—":"/100";$("raw").textContent=f===null?"Ham puan, final notunu girince hesaplanacak":"Ham puan "+fmt(a)+(rnd(a)!==a?", yuvarlanınca "+rnd(a):"");const L=letterOf(v,f);$("lt").style.display=L?"":"none";if(L){$("lt").innerHTML=L[0]+"<small>"+fmt(L[2])+"</small>"}
   $("bv").style.width=(v*w.v+(f===null?0:f)*w.f)+"%";$("bf").style.width="0";
-  $("mk").style.left="calc("+S.set.pass+"% - 1.5px)";$("mkl").textContent="Geçme "+S.set.pass;const P=S.set.pass,ML=$("mkl").style;if(P<15){ML.left="0";ML.right="auto";ML.transform="none"}else if(P>85){ML.left="auto";ML.right="0";ML.transform="none"}else{ML.left="50%";ML.right="auto";ML.transform="translateX(-50%)"}
+  $("mk").style.left="calc("+S.set.pass+"% - 1.5px)";$("mkl").textContent="Geçme sınırı "+S.set.pass;const P=S.set.pass,ML=$("mkl").style;if(P<15){ML.left="0";ML.right="auto";ML.transform="none"}else if(P>85){ML.left="auto";ML.right="0";ML.transform="none"}else{ML.left="50%";ML.right="auto";ML.transform="translateX(-50%)"}
   $("lv").textContent="Vize katkısı "+fmt(v*w.v);$("lf").textContent=f===null?"Final katkısı —":"Final katkısı "+fmt(f*w.f);
 }
 function renderNeed(){
   const v=S.v,n=needFor(v),w=W();
   $("nv").value=v;setRange($("nvr"),v);
   $("need").textContent=n>100?"—":n;
-  $("needWhy").textContent=n>100?"Bu vizeyle geçmek mümkün değil, final 100 olsa bile ortalama "+fmt(avgOf(v,100))+".":"Finalden "+n+" alırsan ortalaman "+rnd(avgOf(v,n))+" olur.";
+  $("needWhy").textContent=n>100?"Bu vize notuyla geçmek mümkün değil. Finalden 100 alsan bile ortalaman "+rnd(avgOf(v,100))+" olur.":"Finalden "+n+" alırsan ortalaman "+rnd(avgOf(v,n))+" olur.";
   const raw=(S.set.pass-.5-v*w.v)/(w.f||1);
-  $("needSum").textContent="Ortalama yuvarlandığı için "+fmt(S.set.pass-.5)+" yeterli. Hesap: ("+fmt(S.set.pass-.5)+" − "+v+" × "+fmt(w.v)+") ÷ "+fmt(w.f)+" = "+fmt(raw)+(raw<S.set.fmin?" → final barajı "+S.set.fmin+" daha yüksek, o geçerli.":" → yukarı yuvarla.");
-  $("goalT").innerHTML=LET.map(l=>{const t=Math.max(l[1],S.set.pass),q=needAvg(v,t);return "<tr><td><b>"+l[0]+"</b></td><td>"+t+" ve üstü</td><td>"+(q>100?"imkânsız":q)+"</td></tr>"}).join("");
+  $("needSum").textContent="Ortalama yuvarlandığı için "+fmt(S.set.pass-.5)+" yeterli. Hesap: ("+fmt(S.set.pass-.5)+" − "+v+" × "+fmt(w.v)+") ÷ "+fmt(w.f)+" = "+fmt(raw)+(raw<S.set.fmin?". Ancak final barajı "+S.set.fmin+" olduğu için en az "+S.set.fmin+" alman gerekiyor.":(Math.ceil(raw-1e-9)!==raw?", yukarı yuvarlanınca "+Math.ceil(raw-1e-9)+".":"."));
+  $("goalT").innerHTML=LET.map(l=>{const t=Math.max(l[1],S.set.pass),q=needAvg(v,t);return "<tr><td><b>"+l[0]+"</b></td><td>"+t+" ve üstü</td><td>"+(q>100?"Mümkün değil":q)+"</td></tr>"}).join("");
   const rows=[];for(let x=0;x<=100;x+=10)rows.push(x);
-  $("needT").innerHTML=rows.map(x=>{const q=needFor(x),hl=Math.floor(v/10)*10===x;return "<tr"+(hl?' class="hl"':"")+"><td>"+x+"</td><td>"+(q>100?"imkânsız":q)+"</td><td><div class='meter'><i style='width:"+Math.min(q,100)+"%'></i></div></td></tr>"}).join("");
+  $("needT").innerHTML=rows.map(x=>{const q=needFor(x),hl=Math.floor(v/10)*10===x;return "<tr"+(hl?' class="hl"':"")+"><td>"+x+"</td><td>"+(q>100?"Mümkün değil":q)+"</td><td><div class='meter'><i style='width:"+Math.min(q,100)+"%'></i></div></td></tr>"}).join("");
 }
 function renderList(){
   const L=S.courses;
-  $("sampleNote").style.display=S.sample?"":"none";
-  if(!L.length){$("crs").innerHTML='<li class="empty" style="display:block">Henüz ders yok. Hesapla ekranında not girip ders adıyla kaydet.</li>';return}
-  $("crs").innerHTML=L.map((c,i)=>{const st=status(c.v,c.f);const a=c.f===null?"—":rnd(avgOf(c.v,c.f));return "<li><button class='nm' data-o='"+i+"'>"+esc(c.n)+"<span class='sub'>Vize "+c.v+" · Final "+(c.f===null?"yok":c.f)+"</span></button><div style='text-align:right'><div class='av'>"+a+"</div><div class='st "+st.k+"'>"+(st.k==="wait"?"Finalden "+needFor(c.v)+" lazım":letterOf(c.v,c.f)[0]+" · "+st.t)+"</div></div><button class='del' data-d='"+i+"' aria-label='Sil'><svg viewBox='0 0 24 24'><path d='M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13'/></svg></button></li>"}).join("");
+  $("sampleNote").style.display=L.length?"":"none";
+  if(!L.length){$("crs").innerHTML='<li class="empty" style="display:block">Henüz ders eklemedin. Hesapla ekranında notlarını girip ders adıyla kaydedebilirsin.</li>';return}
+  $("crs").innerHTML=L.map((c,i)=>{const st=status(c.v,c.f);const a=c.f===null?"—":rnd(avgOf(c.v,c.f));return "<li><button class='nm' data-o='"+i+"'>"+esc(c.n)+"<span class='sub'>Vize "+c.v+" · Final "+(c.f===null?"girilmedi":c.f)+"</span></button><div style='text-align:right'><div class='av'>"+a+"</div><div class='st "+st.k+"'>"+(st.k==="wait"?"Finalden en az "+needFor(c.v)+" gerekiyor":letterOf(c.v,c.f)[0]+" · "+st.t)+"</div></div><button class='del' data-d='"+i+"' aria-label='Sil'><svg viewBox='0 0 24 24'><path d='M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13'/></svg></button></li>"}).join("");
 }
-function renderSet(){const ALL=[...LET,...FAIL];$("lettT").innerHTML=ALL.map((l,i)=>"<tr><td><b>"+l[0]+"</b>"+(i>=LET.length?" · kalır":"")+"</td><td>"+l[1]+"–"+(i?ALL[i-1][1]-1:100)+"</td><td>"+fmt(l[2])+"</td></tr>").join("");$("wv").value=S.set.wv;$("fmin").value=S.set.fmin;$("pass").value=S.set.pass;$("wfNote").textContent="Final ağırlığı otomatik %"+(100-S.set.wv)}
+function renderSet(){const ALL=[...LET,...FAIL];$("lettT").innerHTML=ALL.map((l,i)=>"<tr><td><b>"+l[0]+"</b>"+(i>=LET.length?" (kalır)":"")+"</td><td>"+l[1]+"–"+(i?ALL[i-1][1]-1:100)+"</td><td>"+fmt(l[2])+"</td></tr>").join("");$("wv").value=S.set.wv;$("fmin").value=S.set.fmin;$("pass").value=S.set.pass;$("wfNote").textContent="Finalin etkisi otomatik olarak %"+(100-S.set.wv)+" olur."}
 const all=()=>{renderCalc();renderNeed();renderList();renderSet();save()};
 const readNum=(el,allowEmpty)=>{if(allowEmpty&&el.value.trim()==="")return null;const n=parseFloat(el.value);return isNaN(n)?0:clamp(n)};
 $("v").addEventListener("input",e=>{S.v=readNum(e.target);all()});
