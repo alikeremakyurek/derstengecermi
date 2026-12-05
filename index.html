@@ -21,9 +21,12 @@
    COLOUR pale sky ground, navy card, cobalt accent, navy ink; pass green, fail red, always with words
    TYPE Barlow Condensed for figures and titles, Barlow for text
    LAYOUT laptop: phone frame left, prototype notes right; phone: the app itself, tabs fixed at bottom */
-:root{color-scheme:light dark;--bg:light-dark(#dceafb,#07101f);--app:light-dark(#ffffff,#0e1a2f);--ink:light-dark(#0f1b33,#eaf1fb);--mut:light-dark(#526079,#9fb0c8);--mg:light-dark(#1c55b8,#6aa8ff);--mgp:light-dark(#e4eefc,#18294a);--line:light-dark(#c6d7f0,#29405f);--ok:light-dark(#0b7a55,#3fd19a);--no:light-dark(#c8102e,#ff6b7d);--card:light-dark(#13306b,#173a7d)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#dceafb;--app:#ffffff;--ink:#0f1b33;--mut:#526079;--mg:#1c55b8;--mgp:#e4eefc;--line:#c6d7f0;--ok:#0b7a55;--no:#c8102e;--card:#13306b}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#07101f;--app:#0e1a2f;--ink:#eaf1fb;--mut:#9fb0c8;--mg:#6aa8ff;--mgp:#18294a;--line:#29405f;--ok:#3fd19a;--no:#ff6b7d;--card:#173a7d}}
+:root[data-theme=light]{color-scheme:light;--bg:#dceafb;--app:#ffffff;--ink:#0f1b33;--mut:#526079;--mg:#1c55b8;--mgp:#e4eefc;--line:#c6d7f0;--ok:#0b7a55;--no:#c8102e;--card:#13306b}
+:root[data-theme=dark]{color-scheme:dark;--bg:#07101f;--app:#0e1a2f;--ink:#eaf1fb;--mut:#9fb0c8;--mg:#6aa8ff;--mgp:#18294a;--line:#29405f;--ok:#3fd19a;--no:#ff6b7d;--card:#173a7d}
+:root[data-mode=light]{color-scheme:light;--bg:#dceafb;--app:#ffffff;--ink:#0f1b33;--mut:#526079;--mg:#1c55b8;--mgp:#e4eefc;--line:#c6d7f0;--ok:#0b7a55;--no:#c8102e;--card:#13306b}
+:root[data-mode=dark]{color-scheme:dark;--bg:#07101f;--app:#0e1a2f;--ink:#eaf1fb;--mut:#9fb0c8;--mg:#6aa8ff;--mgp:#18294a;--line:#29405f;--ok:#3fd19a;--no:#ff6b7d;--card:#173a7d}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -289,10 +292,10 @@ function go(s){document.querySelectorAll(".scr").forEach(x=>x.classList.toggle("
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(b.dataset.s)});
 const R=document.documentElement;
 const mq=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
-const isDark=()=>R.dataset.theme?R.dataset.theme==="dark":!!(mq&&mq.matches);
+const isDark=()=>R.dataset.mode?R.dataset.mode==="dark":R.dataset.theme?R.dataset.theme==="dark":!!(mq&&mq.matches);
 const paintTheme=()=>{const d=isDark();$("theme").setAttribute("aria-label",d?"Açık temaya geç":"Koyu temaya geç");$("theme").title=d?"Açık tema":"Koyu tema";$("theme").dataset.dark=d?"1":""};
-try{const t=localStorage.getItem("gecermi-tema");if(t)R.dataset.theme=t}catch(e){}
-$("theme").addEventListener("click",()=>{R.dataset.theme=isDark()?"light":"dark";try{localStorage.setItem("gecermi-tema",R.dataset.theme)}catch(e){}paintTheme()});
+try{const t=localStorage.getItem("gecermi-tema");if(t)R.dataset.mode=t}catch(e){}
+$("theme").addEventListener("click",()=>{R.dataset.mode=isDark()?"light":"dark";try{localStorage.setItem("gecermi-tema",R.dataset.mode)}catch(e){}paintTheme()});
 if(mq&&mq.addEventListener)mq.addEventListener("change",paintTheme);
 paintTheme();
 all();
