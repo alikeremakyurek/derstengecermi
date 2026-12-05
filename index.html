@@ -35,6 +35,7 @@ button,input{font:inherit;color:inherit}
 .top h1{font:700 30px/1.05 "Barlow Condensed",sans-serif;margin:0;letter-spacing:-.01em}
 .top h1 span{color:var(--mg)}
 .ib{width:44px;height:44px;border-radius:50%;border:0;background:var(--mgp);display:grid;place-items:center;cursor:pointer}
+.ib .i-moon{display:none}.ib[data-dark="1"] .i-moon{display:block}.ib[data-dark="1"] .i-sun{display:none}
 .ib svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2}
 main{flex:1;overflow-y:auto;padding:0 16px 20px}
 .scr{display:none}.scr.on{display:block}
@@ -129,7 +130,7 @@ main{overflow:visible;padding-bottom:110px}
   <div class="sbar"><span>9:41</span><span>●●● 87%</span></div>
   <header class="top">
     <h1>Geçer <span>mi?</span></h1>
-    <button class="ib" id="toSet" aria-label="Ayarlar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></button>
+    <button class="ib" id="theme" aria-label="Açık/koyu tema"><svg viewBox="0 0 24 24" class="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg viewBox="0 0 24 24" class="i-moon"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
   </header>
   <main>
     <section class="scr on" id="s-calc">
@@ -286,7 +287,14 @@ $("crs").addEventListener("click",e=>{const o=e.target.closest("[data-o]"),d=e.t
 $("undo").addEventListener("click",()=>{if(undoData){S.courses.splice(undoData.i,0,undoData.c);undoData=null;all()}$("toast").classList.remove("on")});
 function go(s){document.querySelectorAll(".scr").forEach(x=>x.classList.toggle("on",x.id==="s-"+s));document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.s===s));document.querySelector("main").scrollTop=0}
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)go(b.dataset.s)});
-$("toSet").addEventListener("click",()=>go("set"));
+const R=document.documentElement;
+const mq=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
+const isDark=()=>R.dataset.theme?R.dataset.theme==="dark":!!(mq&&mq.matches);
+const paintTheme=()=>{const d=isDark();$("theme").setAttribute("aria-label",d?"Açık temaya geç":"Koyu temaya geç");$("theme").title=d?"Açık tema":"Koyu tema";$("theme").dataset.dark=d?"1":""};
+try{const t=localStorage.getItem("gecermi-tema");if(t)R.dataset.theme=t}catch(e){}
+$("theme").addEventListener("click",()=>{R.dataset.theme=isDark()?"light":"dark";try{localStorage.setItem("gecermi-tema",R.dataset.theme)}catch(e){}paintTheme()});
+if(mq&&mq.addEventListener)mq.addEventListener("change",paintTheme);
+paintTheme();
 all();
 }
 </script>
