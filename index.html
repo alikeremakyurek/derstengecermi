@@ -249,7 +249,7 @@ function renderCalc(){
   $("chip").className="chip "+st.k;$("chip").textContent=(st.k==="ok"?"✓ ":st.k==="no"?"✕ ":"")+st.t;
   $("why").textContent=st.d;$("raw").textContent=f===null?"Ham puan: final girilince hesaplanır":"Ham puan "+fmt(a)+(rnd(a)!==a?" → "+rnd(a)+" (yuvarlandı)":"");const L=letterOf(v,f);$("lt").style.display=L?"":"none";if(L){$("lt").innerHTML=L[0]+"<small>"+fmt(L[2])+"</small>"}
   $("bv").style.width=(v*w.v+(f===null?0:f)*w.f)+"%";$("bf").style.width="0";
-  $("mk").style.left="calc("+S.set.pass+"% - 1.5px)";$("mkl").textContent="Geçme "+S.set.pass;
+  $("mk").style.left="calc("+S.set.pass+"% - 1.5px)";$("mkl").textContent="Geçme "+S.set.pass;const P=S.set.pass,ML=$("mkl").style;if(P<15){ML.left="0";ML.right="auto";ML.transform="none"}else if(P>85){ML.left="auto";ML.right="0";ML.transform="none"}else{ML.left="50%";ML.right="auto";ML.transform="translateX(-50%)"}
   $("lv").textContent="Vize katkısı "+fmt(v*w.v);$("lf").textContent=f===null?"Final katkısı —":"Final katkısı "+fmt(f*w.f);
 }
 function renderNeed(){
