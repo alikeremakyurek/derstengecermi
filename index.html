@@ -212,8 +212,9 @@ const LET=[["AA",85,4],["BA",75,3.5],["BB",65,3],["CB",57,2.5],["CC",50,2]];
 const FAIL=[["DC",45,1.5],["DD",40,1],["FD",30,.5],["FF",0,0]];
 const rnd=a=>Math.round(a+1e-9);
 const SAMPLE=[{n:"Matematik I",v:65,f:58},{n:"Fizik I",v:40,f:45},{n:"Programlamaya Giriş",v:80,f:null},{n:"Türk Dili I",v:55,f:72}];
-let S={v:65,f:58,set:{...DEF},courses:SAMPLE.map(c=>({...c})),sample:true};
+let S={v:65,f:58,set:{...DEF},courses:[],sample:false};
 try{const d=JSON.parse(localStorage.getItem("gecermi")||"null");if(d&&d.set)S=d}catch(e){}
+if(S.sample){S.courses=S.courses.filter(c=>!SAMPLE.some(x=>x.n===c.n&&x.v===c.v&&x.f===c.f));S.sample=false}
 const save=()=>{try{localStorage.setItem("gecermi",JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id);
 const fmt=n=>n.toLocaleString("tr-TR",{maximumFractionDigits:1});
