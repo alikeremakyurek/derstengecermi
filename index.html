@@ -50,6 +50,11 @@ main{flex:1;overflow-y:auto;padding:0 16px 20px}
 .chip.ok{color:#0b7a55}.chip.no{color:#c8102e}.chip.wait{color:#1d1b22}
 .lt{font:700 44px/1 "Barlow Condensed",sans-serif;background:#ffffff1f;border:2px solid #8fd0ff;border-radius:14px;padding:6px 12px;text-align:center}
 .lt small{display:block;font:500 13px Barlow,sans-serif;opacity:.9}
+.ring{width:76px;height:76px;margin-left:auto;flex:none}
+.ring circle{fill:none;stroke-width:8}
+.ring .rb{stroke:#ffffff26}
+.ring .rf{stroke:#8fd0ff;stroke-linecap:round;transform:rotate(-90deg);transform-origin:40px 40px;stroke-dasharray:213.63;stroke-dashoffset:213.63;transition:stroke-dashoffset .4s,stroke .4s}
+.ring text{fill:#fff;font:600 15px Barlow,sans-serif;text-anchor:middle}
 .why{font-size:15px;margin:8px 0 0;min-height:3em;line-height:1.5}
 .raw{font-size:13px;opacity:.85;margin:2px 0 26px;min-height:1.5em;font-variant-numeric:tabular-nums}
 .big{min-width:2.1ch}
@@ -116,7 +121,7 @@ tr.hl td{background:var(--mgp);font-weight:700}
 .notes li{margin-bottom:6px}
 .as{background:var(--app);border-left:4px solid var(--mg);padding:10px 14px;border-radius:0 12px 12px 0}
 @media(max-width:900px){.stage{display:block;padding:0}.phone{width:100%;height:auto;min-height:100svh;border:0;border-radius:0;box-shadow:none}.sbar{display:none}.top{padding-top:14px}main{overflow:visible;padding-bottom:96px}.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;padding-bottom:max(10px,env(safe-area-inset-bottom))}.toast{position:fixed;bottom:84px}.notes{padding:24px 16px 110px;max-width:none}.notes h2{font-size:34px}}
-@media(prefers-reduced-motion:reduce){.scale i{transition:none}}
+@media(prefers-reduced-motion:reduce){.scale i,.ring .rf{transition:none}}
 </style>
 <style>
 .stage{display:block;padding:0}
@@ -140,8 +145,8 @@ main{overflow:visible;padding-bottom:110px}
   <main>
     <section class="scr on" id="s-calc">
       <div class="card">
-        <div class="lbl">Ortalama</div>
-        <div class="row"><div class="big" id="avg">0</div><div class="lt" id="lt"></div><span class="chip" id="chip">…</span></div>
+        <div class="row" style="justify-content:space-between"><div class="lbl">Ortalama</div><span class="chip" id="chip">…</span></div>
+        <div class="row"><div class="big" id="avg">0</div><div class="lt" id="lt"></div><svg class="ring" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" class="rb"/><circle cx="40" cy="40" r="34" class="rf" id="rf"/><text x="40" y="46" id="rt">/100</text></svg></div>
         <p class="why" id="why"></p><p class="raw" id="raw"></p>
         <div class="scale"><i class="sv" id="bv"></i><i class="sf" id="bf"></i><div class="mark" id="mk"><b id="mkl"></b></div></div>
         <div class="leg"><span id="lv"></span><span id="lf"></span></div>
@@ -247,7 +252,7 @@ function renderCalc(){
   const st=status(v,f),a=avgOf(v,f===null?0:f);
   $("avg").textContent=f===null?"—":rnd(a);
   $("chip").className="chip "+st.k;$("chip").textContent=(st.k==="ok"?"✓ ":st.k==="no"?"✕ ":"")+st.t;
-  $("why").textContent=st.d;$("raw").textContent=f===null?"Ham puan: final girilince hesaplanır":"Ham puan "+fmt(a)+(rnd(a)!==a?" → "+rnd(a)+" (yuvarlandı)":"");const L=letterOf(v,f);$("lt").style.display=L?"":"none";if(L){$("lt").innerHTML=L[0]+"<small>"+fmt(L[2])+"</small>"}
+  $("why").textContent=st.d;const RV=f===null?0:rnd(a);$("rf").style.strokeDashoffset=String(213.63*(1-RV/100));$("rf").style.stroke=st.k==="ok"?"#7ee2b8":st.k==="no"?"#ff8a9a":"#8fd0ff";$("rt").textContent=f===null?"—":"/100";$("raw").textContent=f===null?"Ham puan: final girilince hesaplanır":"Ham puan "+fmt(a)+(rnd(a)!==a?" → "+rnd(a)+" (yuvarlandı)":"");const L=letterOf(v,f);$("lt").style.display=L?"":"none";if(L){$("lt").innerHTML=L[0]+"<small>"+fmt(L[2])+"</small>"}
   $("bv").style.width=(v*w.v+(f===null?0:f)*w.f)+"%";$("bf").style.width="0";
   $("mk").style.left="calc("+S.set.pass+"% - 1.5px)";$("mkl").textContent="Geçme "+S.set.pass;const P=S.set.pass,ML=$("mkl").style;if(P<15){ML.left="0";ML.right="auto";ML.transform="none"}else if(P>85){ML.left="auto";ML.right="0";ML.transform="none"}else{ML.left="50%";ML.right="auto";ML.transform="translateX(-50%)"}
   $("lv").textContent="Vize katkısı "+fmt(v*w.v);$("lf").textContent=f===null?"Final katkısı —":"Final katkısı "+fmt(f*w.f);
